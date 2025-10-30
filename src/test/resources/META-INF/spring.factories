@@ -1,0 +1,4 @@
+org.springframework.test.context.ContextCustomizerFactory = \
+    com.groupeisi.ms2.config.\
+    SqlTestContainersSpringContextCustomizerFactory,com.groupeisi.ms2.config.\
+    KafkaTestContainersSpringContextCustomizerFactory
