@@ -88,6 +88,14 @@
 
     <dependencies>
         <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-web-services</artifactId>
+        </dependency>
+      <dependency>
+        <groupId>wsdl4j</groupId>
+        <artifactId>wsdl4j</artifactId>
+      </dependency>
+        <dependency>
             <groupId>tech.jhipster</groupId>
             <artifactId>jhipster-framework</artifactId>
             <version>${jhipster-framework.version}</version>
@@ -345,6 +353,27 @@
             </resource>
         </resources>
         <plugins>
+          <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>jaxb2-maven-plugin</artifactId>
+                <version>3.3.0</version>
+                <executions>
+                  <execution>
+                    <goals>
+                      <goal>xjc</goal>
+                    </goals>
+                  </execution>
+                </executions>
+                <configuration>
+                  <sources>
+                    <schemaDirectory>${basedir}/src/main/resources/wsdl/schema.xsd</schemaDirectory>
+                  </sources>
+<!--                  <outputDirectory>${basedir}/src/main/java</outputDirectory>-->
+                  <clearOutputDir>false</clearOutputDir>
+                  <packageName>com.groupeisi.ms2.entity</packageName>
+                </configuration>
+          </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
